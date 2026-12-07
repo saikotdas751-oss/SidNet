@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SidNet</string>
+    <string name="tagline">ওয়াইফাই স্পিড টেস্ট ও নেটওয়ার্ক ম্যানেজার</string>
+
+    <string name="nav_home">হোম</string>
+    <string name="nav_speed">স্পিড টেস্ট</string>
+    <string name="nav_wifi">ওয়াইফাই</string>
+    <string name="nav_tools">টুলস</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <string name="start_test">স্পিড টেস্ট শুরু করুন</string>
+    <string name="cancel_test">টেস্ট বাতিল করুন</string>
+    <string name="view_test">টেস্ট চলছে - দেখুন</string>
+    <string name="test_again">আবার টেস্ট করুন</string>
+    <string name="download">ডাউনলোড</string>
+    <string name="upload">আপলোড</string>
+    <string name="ping">পিং</string>
+    <string name="jitter">জিটার</string>
+    <string name="last_test">সর্বশেষ টেস্ট</string>
+    <string name="no_test_yet">এখনো কোনো স্পিড টেস্ট হয়নি। আসল ফলাফল দেখতে একটি টেস্ট চালান।</string>
+    <string name="connection">সংযোগ</string>
+    <string name="signal">সিগন্যাল</string>
+    <string name="quick_tools">দ্রুত টুলস</string>
+
+    <string name="title_wifi_manager">ওয়াইফাই ম্যানেজার</string>
+    <string name="title_tools">নেটওয়ার্ক টুলস</string>
+    <string name="title_settings">সেটিংস</string>
+
+    <string name="settings_appearance">চেহারা</string>
+    <string name="settings_sound">সাউন্ড ও হ্যাপটিক</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="settings_data">ডেটা ও গোপনীয়তা</string>
+    <string name="settings_about">সম্পর্কে</string>
+    <string name="language_system">সিস্টেম</string>
+    <string name="language_changed_hint">ভাষা প্রয়োগ করতে স্ক্রিনগুলো নতুন করে লোড হবে।</string>
+</resources>
