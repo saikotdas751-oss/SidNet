@@ -3,21 +3,26 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var REPO = "saikotdas751-oss/SidNet";
 
-  /* scroll progress + nav */
-  var bar = document.getElementById("progress"), nav = document.getElementById("nav");
+  /* scroll progress + nav (rAF-throttled, transform only) */
+  var bar = document.getElementById("progress"), nav = document.getElementById("nav"), ticking = false, scrolled = false;
   function onScroll() {
-    var h = document.documentElement;
-    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100 + "%";
-    nav.classList.toggle("scrolled", h.scrollTop > 30);
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var h = document.documentElement;
+      bar.style.transform = "scaleX(" + (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) + ")";
+      var s = h.scrollTop > 30; if (s !== scrolled) { scrolled = s; nav.classList.toggle("scrolled", s); }
+      ticking = false;
+    });
   }
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  var lite = matchMedia("(max-width:900px),(pointer:coarse)").matches;
 
   /* reveal on scroll */
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(function (el, i) {
-    el.style.transitionDelay = (i % 4) * 90 + "ms"; io.observe(el);
+    if (!lite) el.style.transitionDelay = (i % 4) * 90 + "ms"; io.observe(el);
   });
 
   /* typed text */
@@ -48,65 +53,72 @@
   });
   document.querySelectorAll("[data-count]").forEach(function (n) { cio.observe(n); });
 
-  /* fake-free demo gauge in phone mockup: clearly an animation, loops */
+  /* decorative demo gauge (animated preview, not a measurement). Paused when off-screen. */
   var arc = document.getElementById("arc"), num = document.getElementById("gnum");
   var m = { dl: document.getElementById("mDl"), ul: document.getElementById("mUl"), pg: document.getElementById("mPing"), jt: document.getElementById("mJit") };
-  var targets = [86, 94, 72, 101];
+  var targets = [86, 94, 72, 101], gaugeOn = true, lastInt = -1, lastT = 0;
   function runGauge() {
     var t0 = performance.now(), to = targets[Math.floor(Math.random() * targets.length)];
     m.dl.textContent = m.ul.textContent = m.pg.textContent = m.jt.textContent = "--";
     (function step(t) {
-      var p = Math.min((t - t0) / 3200, 1), e = 1 - Math.pow(1 - p, 3), v = to * e + Math.sin(t / 90) * 3 * (1 - p);
-      v = Math.max(0, v);
-      num.textContent = Math.round(v);
-      arc.style.strokeDashoffset = 100 - Math.min(v / 150, 1) * 100;
+      if (!gaugeOn) return setTimeout(function () { requestAnimationFrame(function (n) { t0 += n - t; step(n); }); }, 300);
+      if (t - lastT < 50) return requestAnimationFrame(step); /* ~20 fps is plenty for a number */
+      lastT = t;
+      var p = Math.min((t - t0) / 3200, 1), e = 1 - Math.pow(1 - p, 3), v = Math.max(0, to * e);
+      var r = Math.round(v);
+      if (r !== lastInt) { lastInt = r; num.textContent = r; arc.style.strokeDashoffset = 100 - Math.min(v / 150, 1) * 100; }
       if (p < 1) return requestAnimationFrame(step);
       m.dl.textContent = to + " Mbps"; m.ul.textContent = Math.round(to * 0.4) + " Mbps";
       m.pg.textContent = "18 ms"; m.jt.textContent = "3 ms";
       setTimeout(runGauge, 3500);
     })(t0);
   }
-  if (reduce) { num.textContent = "86"; arc.style.strokeDashoffset = 100 - (86 / 150) * 100; } else runGauge();
+  if (reduce) { num.textContent = "86"; arc.style.strokeDashoffset = 100 - (86 / 150) * 100; } else {
+    new IntersectionObserver(function (es) { gaugeOn = es[0].isIntersecting; document.getElementById("phone").classList.toggle("paused", !gaugeOn); }).observe(document.getElementById("phone"));
+    runGauge();
+  }
 
-  /* 3D tilt */
-  if (!reduce && matchMedia("(hover:hover)").matches) {
+  /* card tilt (desktop mouse only) */
+  if (!reduce && !lite) {
     document.querySelectorAll(".tilt").forEach(function (c) {
+      var raf = 0, ex = 0, ey = 0;
       c.addEventListener("mousemove", function (e) {
-        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        c.style.transform = "perspective(800px) rotateY(" + x * 14 + "deg) rotateX(" + -y * 14 + "deg) translateZ(6px)";
+        ex = e.clientX; ey = e.clientY; if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0; var r = c.getBoundingClientRect(), x = (ex - r.left) / r.width - .5, y = (ey - r.top) / r.height - .5;
+          c.style.transform = "perspective(800px) rotateY(" + x * 10 + "deg) rotateX(" + -y * 10 + "deg)";
+        });
       });
       c.addEventListener("mouseleave", function () { c.style.transform = ""; });
     });
   }
 
-  /* particle network background */
-  var cv = document.getElementById("bg"), cx = cv.getContext("2d"), W, H, pts = [], mouse = { x: -999, y: -999 };
-  function size() {
-    W = cv.width = innerWidth; H = cv.height = innerHeight;
-    var n = Math.min(70, Math.floor(W * H / 20000)); pts = [];
-    for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 });
-  }
-  addEventListener("resize", size); size();
-  addEventListener("mousemove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
-  var running = true;
-  document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) draw(); });
-  function draw() {
-    if (!running) return;
-    cx.clearRect(0, 0, W, H);
-    for (var i = 0; i < pts.length; i++) {
-      var a = pts[i]; a.x += a.vx; a.y += a.vy;
-      if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1;
-      cx.fillStyle = "rgba(125,249,255,.7)"; cx.beginPath(); cx.arc(a.x, a.y, 1.6, 0, 6.3); cx.fill();
-      for (var j = i + 1; j < pts.length; j++) {
-        var b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
-        if (d < 16000) { cx.strokeStyle = "rgba(95,140,200," + (1 - d / 16000) * .35 + ")"; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+  /* particle background: desktop only, light, ~30 fps, pauses when tab hidden */
+  var cv = document.getElementById("bg");
+  if (!reduce && !lite && cv) {
+    var cx = cv.getContext("2d"), W, H, pts = [], running = true, last = 0;
+    var size = function () {
+      W = cv.width = innerWidth; H = cv.height = innerHeight; pts = [];
+      for (var i = 0; i < 32; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3 });
+    };
+    size(); addEventListener("resize", size);
+    document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) requestAnimationFrame(draw); });
+    var draw = function (t) {
+      if (!running) return; requestAnimationFrame(draw);
+      if (t - last < 33) return; last = t;
+      cx.clearRect(0, 0, W, H); cx.fillStyle = "rgba(125,249,255,.7)";
+      for (var i = 0; i < pts.length; i++) {
+        var a = pts[i]; a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1;
+        cx.fillRect(a.x, a.y, 2.5, 2.5);
+        for (var k = i + 1; k < pts.length; k++) {
+          var b = pts[k], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+          if (d < 14000) { cx.strokeStyle = "rgba(95,140,200," + (1 - d / 14000) * .3 + ")"; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+        }
       }
-      var mx = a.x - mouse.x, my = a.y - mouse.y, md = mx * mx + my * my;
-      if (md < 25000) { cx.strokeStyle = "rgba(58,160,255," + (1 - md / 25000) * .6 + ")"; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(mouse.x, mouse.y); cx.stroke(); }
-    }
+    };
     requestAnimationFrame(draw);
   }
-  if (!reduce) draw();
 
   /* live release info + download counter from GitHub (public API, no key) */
   fetch("https://api.github.com/repos/" + REPO + "/releases/tags/latest")
