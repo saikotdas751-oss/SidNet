@@ -10,14 +10,15 @@
         total += a.download_count;
         if (a.name === "SidNet.apk") apk = a; else if (/debug/.test(a.name)) dbg = a;
       });
-      if (apk) {
-        document.getElementById("dlBtn").href = apk.browser_download_url;
-        document.getElementById("size").textContent = (apk.size / 1048576).toFixed(1) + " MB";
-        document.getElementById("date").textContent = new Date(apk.updated_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-      }
+      /* main button = full build (~17 MB); small link = lightweight build */
       if (dbg) {
-        document.getElementById("dlDebug").href = dbg.browser_download_url;
-        document.getElementById("dlDebug").textContent = "App won't open? Try the compatibility build (" + Math.round(dbg.size / 1048576) + " MB)";
+        document.getElementById("dlBtn").href = dbg.browser_download_url;
+        document.getElementById("size").textContent = (dbg.size / 1048576).toFixed(1) + " MB";
+        document.getElementById("date").textContent = new Date(dbg.updated_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+      if (apk) {
+        document.getElementById("dlDebug").href = apk.browser_download_url;
+        document.getElementById("dlDebug").textContent = "Prefer a smaller file? Get the lightweight build (" + (apk.size / 1048576).toFixed(1) + " MB)";
       }
       if (total > 0) { var c = document.getElementById("count"); c.hidden = false; c.textContent = total.toLocaleString() + " downloads so far"; }
     }).catch(function () {});
