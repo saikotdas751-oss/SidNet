@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="html">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#070a10">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700&family=Hind+Siliguri:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,6 +22,7 @@
     <a href="#install">Install</a>
     <a href="#faq">FAQ</a>
     <a class="btn btn-sm" href="#download">Download</a>
+    <button class="lang" id="lang" type="button" aria-label="Language">বাংলা</button>
   </nav>
 </header>
 
@@ -79,9 +80,9 @@
   <div class="grid">
     <article class="card tilt"><div class="ico">&#9889;</div><h3>Real speed test</h3><p>Ping, jitter, download and upload measured by transferring real data. No fake numbers, ever.</p></article>
     <article class="card tilt"><div class="ico">&#128246;</div><h3>WiFi manager</h3><p>SSID, signal in dBm, band, channel, link speed, IP, gateway, subnet and DNS in one place.</p></article>
-    <article class="card tilt"><div class="ico">&#128200;</div><h3>History and charts</h3><p>Every test saved on your phone with animated charts, details and CSV export.</p></article>
+    <article class="card tilt"><div class="ico">&#128200;</div><h3>History and charts</h3><p>Every test saved on your phone with charts, details and CSV export.</p></article>
     <article class="card tilt"><div class="ico">&#128274;</div><h3>Private by design</h3><p>No accounts, no ads, no analytics. WiFi passwords are never read or stored.</p></article>
-    <article class="card tilt"><div class="ico">&#127912;</div><h3>Neon design</h3><p>Glass panels, glow, smooth animation and soft sounds. Reduced-motion mode saves battery.</p></article>
+    <article class="card tilt"><div class="ico">&#127912;</div><h3>Neon design</h3><p>Glass panels, glow and soft sounds, with a reduced-motion mode to save battery.</p></article>
     <article class="card tilt"><div class="ico">&#128267;</div><h3>Battery friendly</h3><p>Nothing polls in the background. Tools only run while you are looking at them.</p></article>
   </div>
 </section>
@@ -98,7 +99,7 @@
   <div class="dl-box">
     <img class="dl-logo" src="assets/logo.webp" alt="SidNet logo" width="96" height="96">
     <h2>Download <span class="grad">SidNet</span> for Android</h2>
-    <p class="meta" id="meta">Version <b id="ver">1.0.0</b> &middot; <span id="size">16.9 MB</span> &middot; Updated <span id="date">recently</span></p>
+    <p class="meta" id="meta"><span id="lblVer">Version</span> <b id="ver">1.0.0</b> &middot; <span id="size">16.9 MB</span> &middot; <span id="lblUpd">Updated</span> <span id="date">recently</span></p>
     <a class="btn btn-xl pulse" id="dlBtn" href="https://github.com/saikotdas751-oss/SidNet/releases/download/latest/SidNet-debug.apk" download>
       <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" /></svg><span>Download SidNet <b class="vtag">v1.0.0</b></span>
     </a>
@@ -113,7 +114,7 @@
     <li ><b>1</b><div><h3>Download</h3><p>Tap the download button above. Your browser may warn that APK files can be harmful; choose "Download anyway".</p></div></li>
     <li ><b>2</b><div><h3>Open the file</h3><p>Open the downloaded <code>SidNet-debug.apk</code> from your notifications or Downloads folder.</p></div></li>
     <li ><b>3</b><div><h3>Allow installs</h3><p>If Android asks, allow "Install unknown apps" for your browser or Files app, then tap Install.</p></div></li>
-    <li ><b>4</b><div><h3>Run your first test</h3><p>Open SidNet and tap START SPEED TEST. Location permission is optional and onlys the WiFi name.</p></div></li>
+    <li ><b>4</b><div><h3>Run your first test</h3><p>Open SidNet and tap START SPEED TEST. Location permission is optional and only reveals the WiFi name.</p></div></li>
   </ol>
 </section>
 
