@@ -146,3 +146,4 @@ code{font-family:'JetBrains Mono',ui-monospace,monospace}
 #bg,.orb.o3{display:none}
 .demo-note{display:none}
 @media(max-width:600px){.btn-xl{padding:16px 22px;font-size:1.05rem;width:100%}.btn{white-space:nowrap}}
+.vtag{font-weight:700;background:rgba(4,16,31,.18);border-radius:8px;padding:2px 8px;margin-left:2px}
